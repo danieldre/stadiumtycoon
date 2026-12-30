@@ -1,0 +1,80 @@
+/* Stadion-Tycoon v2 – Design-Tokens (Quelle der Wahrheit für die DOM-UI).
+   Pastell, rund, freundlich (Referenz: docs/ref/paint-hud.jpg, paint-shop.jpg).
+   Canvas-Farben spiegeln sich in js/theme.js (art/tiles/team/cats). Änderungen in beiden Dateien. */
+:root {
+  /* ── Flächen ───────────────────────────────────────────────────────── */
+  --p-sky-0: #cdeafe;          /* Himmel oben */
+  --p-sky-1: #f1f8ff;          /* Himmel unten */
+  --p-glass: rgba(255,255,255,.86);   /* HUD-Glas */
+  --p-glass-2: rgba(255,255,255,.94);
+  --p-card: #ffffff;
+  --p-card-2: #f4f6fb;         /* vertiefte Fläche in Karten */
+  --p-card-3: #e9edf6;
+  --p-line: rgba(47,53,82,.10);
+  --p-line-2: rgba(47,53,82,.18);
+  --p-scrim: rgba(36,44,78,.34);
+
+  /* Text */
+  --p-ink: #2f3552;
+  --p-ink-2: #5d6486;
+  --p-ink-3: #5f6688;         /* ≥ 4,5:1 auf allen Karten- und Glasflächen */
+  --p-on-accent: #ffffff;
+
+  /* Semantik */
+  --p-coin: #ffc43d;           /* Münzen */
+  --p-coin-deep: #c98a0c;
+  --p-mint: #3fcf8e;           /* Fortschritt / kaufbar / gültig */
+  --p-mint-deep: #23a56c;
+  --p-mint-ink: #12724a;       /* Mint als Text */
+  --p-mint-soft: #dff7ec;
+  --p-coral: #ff6f61;          /* Primär-Aktion, Heimfarbe */
+  --p-coral-deep: #e0483b;
+  --p-coral-soft: #ffe6e2;
+  --p-sky: #5aa9f0;            /* Info / Gäste */
+  --p-sky-soft: #e2f1fe;
+  --p-lilac: #8f80f0;          /* Laden / Skill-Baum */
+  --p-lilac-soft: #ece9ff;
+  --p-yellow-soft: #fff4d2;
+  --p-red-ink: #c22a30;        /* Rot als Text */
+  --p-red: #e5484d;            /* ungültig, Abriss */
+
+  /* Spalten-Farben im Laden (wie „Farben & Co.“ Reiter) */
+  --col-1: #7cc6f5; --col-2: #6fd8b4; --col-3: #ff8fb0; --col-4: #ffb46b; --col-5: #a89cf5; --col-6: #ffd35c;
+
+  /* ── Typografie ────────────────────────────────────────────────────── */
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fs-2xs: 10.5px; --fs-xs: 11.5px; --fs-sm: 12.5px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 19px; --fs-2xl: 24px;
+  --fs-goal: clamp(22px, 6.4vw, 40px);
+  --fw-reg: 500; --fw-semi: 600; --fw-bold: 700; --fw-heavy: 800; --fw-black: 900;
+
+  /* ── Abstände (4er-Raster), Radien, Schatten ───────────────────────── */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+  --r-xs: 8px; --r-sm: 11px; --r-md: 14px; --r-lg: 18px; --r-xl: 24px; --r-pill: 999px;
+  --sh-1: 0 1px 0 rgba(255,255,255,.9) inset, 0 4px 14px rgba(40,60,110,.12);
+  --sh-2: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 30px rgba(40,60,110,.18);
+  --sh-pop: 0 24px 60px rgba(30,40,90,.28);
+  --sh-btn: 0 3px 0 var(--p-coral-deep);
+  --sh-btn-mint: 0 3px 0 var(--p-mint-deep);
+  --sh-btn-gray: 0 3px 0 #cfd5e4;
+  --blur: saturate(1.4) blur(14px);
+
+  /* ── Z-Ebenen ──────────────────────────────────────────────────────── */
+  --z-stage: 0; --z-fx: 10; --z-hud: 20; --z-panel: 30; --z-bar: 40; --z-toast: 60; --z-modal: 80; --z-top: 100;
+
+  /* ── Maße ──────────────────────────────────────────────────────────── */
+  --tap: 44px;
+  --slot: 56px;                /* Hotbar-Slot */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --edge: 12px;                /* Abstand HUD ↔ Rand */
+
+  /* ── Bewegung (MOTION darf diese lesen) ────────────────────────────── */
+  --dur-1: 120ms; --dur-2: 220ms; --dur-3: 360ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+}
+@media (min-width: 1024px) { :root { --edge: 18px; --slot: 62px; } }
+@media (prefers-reduced-motion: reduce) { :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; } }
+[data-motion="off"] { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }

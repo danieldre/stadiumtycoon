@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#121a17"/>
+  <radialGradient id="g" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#2a4a32"/><stop offset="1" stop-color="#121a17"/></radialGradient>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <polygon points="256,118 452,216 256,314 60,216" fill="#c62828"/>
+  <polygon points="60,216 256,314 256,372 60,274" fill="#8d8780"/>
+  <polygon points="452,216 256,314 256,372 452,274" fill="#6f6a64"/>
+  <polygon points="256,158 386,222 256,286 126,222" fill="#5fb64f"/>
+  <polygon points="256,170 362,222 256,274 150,222" fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".85"/>
+  <line x1="203" y1="196" x2="309" y2="248" stroke="#fff" stroke-width="5" stroke-opacity=".85"/>
+  <ellipse cx="256" cy="222" rx="26" ry="13" fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".85"/>
+  <polygon points="60,216 256,118 452,216 452,196 256,98 60,196" fill="#eef2f6"/>
+  <circle cx="256" cy="222" r="9" fill="#fff"/>
+  <text x="256" y="452" font-family="Avenir Next, Helvetica, sans-serif" font-weight="800" font-size="64" text-anchor="middle" fill="#ffcf3f">MATCHDAY</text>
+</svg>

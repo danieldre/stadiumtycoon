@@ -1,0 +1,30 @@
+/* Zoom-Leiste (ui/zoom.js): vertikale Glas-Gruppe unten rechts über dem Dock. Tokens: ui/tokens.css. */
+.im-zoom {
+  position: absolute; z-index: var(--z-hud); right: calc(var(--safe-r) + var(--edge)); bottom: var(--zoom-b, 96px);
+  display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 4px; border-radius: var(--r-lg);
+  transition: bottom var(--dur-2) var(--ease-out), opacity var(--dur-2);
+  touch-action: manipulation;
+}
+.im-zoom__btn {
+  position: relative; width: var(--tap); height: var(--tap); border-radius: var(--r-sm); display: grid; place-items: center;
+  color: var(--p-ink-2); transition: background var(--dur-1), transform var(--dur-1) var(--ease-out);
+}
+.im-zoom__btn svg { width: 20px; height: 20px; pointer-events: none; }
+.im-zoom__btn:active, .im-zoom__btn.is-held { background: var(--p-card-3); transform: scale(.94); }
+.im-zoom__btn[aria-disabled="true"] { color: var(--p-ink-3); opacity: .45; }
+@media (hover: hover) and (pointer: fine) { .im-zoom__btn:hover:not([aria-disabled="true"]) { background: var(--p-card-2); color: var(--p-ink); } }
+.im-zoom__lvl {
+  height: 20px; display: grid; place-items: center; font-size: var(--fs-2xs); font-weight: var(--fw-heavy); color: var(--p-ink-3);
+  letter-spacing: -.02em; border-radius: var(--r-xs); cursor: pointer;
+}
+.im-zoom__sep { height: 1px; margin: 2px 6px; background: var(--p-line-2); }
+/* Touch: schmalerer Rahmen, Knöpfe bleiben 44 px */
+.im-zoom.is-touch { padding: 2px; gap: 0; border-radius: var(--r-md); }
+.im-zoom.is-touch .im-zoom__btn svg { width: 18px; height: 18px; }
+.im-zoom.is-touch .im-zoom__lvl { height: 16px; font-size: var(--fs-2xs); }
+/* zu wenig Platz zwischen HUD und Dock: nur + / − */
+.im-zoom.is-compact .im-zoom__extra { display: none; }
+.im-zoom.is-gone { opacity: 0; pointer-events: none; }
+/* Vogelperspektive-Umschalter (nur 3D); [hidden] schlägt display:grid der Buttons */
+.im-zoom [hidden] { display: none !important; }
+.im-zoom__top.is-on { color: var(--p-ink); background: var(--p-card-2); }

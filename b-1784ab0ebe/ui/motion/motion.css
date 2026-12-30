@@ -1,0 +1,45 @@
+/* Motion tokens + overlay layer. Injected by installMotion(). transform/opacity only. */
+:root {
+  --fx-dur-instant: 80ms; --fx-dur-fast: 160ms; --fx-dur-base: 240ms; --fx-dur-slow: 420ms;
+  --fx-dur-long: 700ms; --fx-dur-epic: 1400ms;
+  --fx-ease-out: cubic-bezier(.22,1,.36,1); --fx-ease-in: cubic-bezier(.55,0,1,.45);
+  --fx-ease-in-out: cubic-bezier(.65,0,.35,1); --fx-ease-back: cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Full-viewport overlay for UI-anchored particles (coins → counter, sparkles on cards). */
+.fx-overlay { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9000; contain: strict; }
+.fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9001; }
+.fx-ghost { position: fixed !important; margin: 0 !important; pointer-events: none !important; z-index: 9001; }
+canvas[data-fx-canvas] { pointer-events: none; }
+
+/* Opt-in helpers DESIGN can use: fills scale via transform, tween targets don't reflow width. */
+[data-fx="milestone-fill"] { transform-origin: 0 50%; transition: transform var(--fx-dur-slow) var(--fx-ease-out); will-change: transform; }
+[data-fx="money"], [data-fx="fans"], [data-fx-value] { font-variant-numeric: tabular-nums; }
+[data-fx="money"], [data-fx="fans"] { display: inline-block; transform-origin: 50% 60%; }
+
+/* Prestige curtain */
+.fx-prestige { position: fixed; inset: 0; z-index: 9002; pointer-events: none; display: grid; place-items: center; opacity: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255,226,122,.95), rgba(255,170,30,.85) 35%, rgba(20,14,4,.96) 75%); }
+.fx-prestige .fx-p-inner { text-align: center; color: #fff; font: 900 clamp(28px, 8vw, 64px)/1.05 "Avenir Next", system-ui, sans-serif;
+  text-shadow: 0 4px 0 #7a4f00, 0 0 40px rgba(255,220,120,.8); }
+.fx-prestige .fx-p-kicker { font-size: .34em; letter-spacing: .3em; color: #3d2600; text-shadow: none; opacity: .85; }
+.fx-prestige .fx-p-gain { color: #fff; }
+.fx-prestige .fx-p-sub { font-size: .3em; color: #ffe9a8; margin-top: .6em; text-shadow: 0 2px 0 #3d2600; }
+
+/* Fallback offline banner (when UI has no [data-fx="offline-amount"]) */
+.fx-offline { position: fixed; left: 50%; top: 18%; z-index: 9002; pointer-events: none; transform: translateX(-50%);
+  background: rgba(11,15,20,.92); border: 2px solid #ffcf3f; border-radius: 16px; padding: 14px 22px; text-align: center; color: #fff;
+  font: 800 15px "Avenir Next", system-ui, sans-serif; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.fx-offline b { display: block; font: 900 30px "Avenir Next", system-ui, sans-serif; color: #ffe27a; text-shadow: 0 2px 0 #7a4f00; font-variant-numeric: tabular-nums; }
+
+/* Invalid-placement reason tooltip (anchored above the tile; arrow points at --tip-x). */
+.fx-tip { position: fixed; left: 0; top: 0; z-index: 9003; pointer-events: none; opacity: 0; max-width: 260px;
+  padding: 7px 12px; border-radius: 12px; background: #fff; color: #7a1a12; border: 2px solid #ff5a4e;
+  font: 800 13px/1.25 "Avenir Next", "Nunito", system-ui, sans-serif; box-shadow: 0 6px 18px rgba(30,10,10,.28); white-space: normal; text-align: center; }
+.fx-tip::after { content: ""; position: absolute; left: var(--tip-x, 50%); bottom: -7px; width: 10px; height: 10px; margin-left: -6px;
+  background: #fff; border-right: 2px solid #ff5a4e; border-bottom: 2px solid #ff5a4e; transform: rotate(45deg); }
+.fx-tip[data-kind="info"] { color: #12406a; border-color: #4dabf7; } .fx-tip[data-kind="info"]::after { border-color: #4dabf7; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-fx="milestone-fill"] { transition-duration: 1ms; }
+}

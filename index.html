@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a8d5a2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Stadion-Tycoon">
+  <meta name="description" content="Stadion-Tycoon – bau dein Stadion Stück für Stück: vom Klappstuhl zur Mega-Arena.">
+  <title>Stadion-Tycoon</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #a8d5a2; color: #24312b; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+    body { min-height: 100dvh; overflow: hidden; touch-action: manipulation; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+    #app { position: fixed; inset: 0; }
+    #boot-msg { position: fixed; inset: 0; z-index: 10; background: #a8d5a2; display: grid; place-items: center; text-align: center; padding: 24px; font-weight: 700; }
+  </style>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="boot-msg">🏗️ Baustelle wird eingerichtet …</div>
+  <noscript>Stadion-Tycoon braucht JavaScript.</noscript>
+  <script>
+    window.__imBuild = '1784ab0ebe';
+    window.__imStale = function () {
+      var k = 'idle-matchday:refetch', t = 0; try { t = +sessionStorage.getItem(k); sessionStorage.setItem(k, Date.now()); } catch (e) { t = Date.now(); }
+      if (Date.now() - t > 60000) fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); }, fail); else fail();
+      function fail() { var m = document.getElementById('boot-msg'); if (m) m.textContent = 'Das Spiel konnte nicht geladen werden. Bitte lade die Seite neu.'; }
+    };
+  </script>
+  <script type="module" src="b-1784ab0ebe/js/main.js" onerror="__imStale()"></script>
+  <script>if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });</script>
+</body>
+</html>
